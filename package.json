@@ -1,0 +1,16 @@
+{
+  "name": "mqtt-v2.1-mobile",
+  "version": "2.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "echo Build script here"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+	"@capacitor/cli": "^6.0.0",
+    "@capacitor/preferences": "^6.0.0",
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/ios": "^6.0.0",
+    "alpinejs": "^3.12.0"
+  }
+}

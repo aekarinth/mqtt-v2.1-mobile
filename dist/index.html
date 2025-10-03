@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MQTT V2.1 Mobile</title>
+    <script src="node_modules/alpinejs/dist/cdn.min.js" defer></script>
+</head>
+<body x-data="appData()" x-init="init()">
+
+    <!-- Settings UI -->
+    <div style="padding:10px;">
+        <h3>Application Server Setting</h3>
+        <input type="text" x-model="serverUrl" placeholder="Server URL" style="width:70%;">
+        <button @click="saveServer()">Save & Reload</button>
+    </div>
+
+    <!-- WebView -->
+    <iframe id="webview" :src="serverUrl" style="width:100%; height:90vh; border:none;"></iframe>
+
+</body>
+
+<script type="module">
+import { Storage } from '@capacitor/storage';
+
+function appData() {
+    return {
+        serverUrl: 'http://192.168.1.100:8080',
+
+        async init() {
+            const { value } = await Storage.get({ key: 'server_url' });
+            if(value) this.serverUrl = value;
+        },
+
+        async saveServer() {
+            await Storage.set({ key: 'server_url', value: this.serverUrl });
+            document.getElementById('webview').src = this.serverUrl;
+            alert('Server URL updated!');
+        }
+    }
+}
+
+document.addEventListener('alpine:init', () => {
+    Alpine.data('appData', appData)
+});
+</script>

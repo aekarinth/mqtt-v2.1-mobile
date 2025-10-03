@@ -1,0 +1,27 @@
+workflows:
+  ios-cloud-build:
+    name: Build iOS App
+    environment:
+      xcode: latest
+      node: latest
+    scripts:
+      - name: Install Dependencies
+        script: |
+          npm install
+      - name: Build Web Assets
+        script: |
+          npm run build
+      - name: Capacitor Copy
+        script: |
+          npx cap copy ios
+      - name: Build iOS
+        script: |
+          npx cap sync ios
+          xcodebuild -workspace ios/App/App.xcworkspace \
+                     -scheme App \
+                     -configuration Release \
+                     -archivePath $CM_BUILD_DIR/App.xcarchive archive
+          xcodebuild -exportArchive \
+                     -archivePath $CM_BUILD_DIR/App.xcarchive \
+                     -exportOptionsPlist ios/App/ExportOptions.plist \
+                     -exportPath $CM_BUILD_DIR/ipa

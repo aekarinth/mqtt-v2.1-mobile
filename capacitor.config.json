@@ -1,0 +1,6 @@
+{
+  "appId": "net.local.mqttv2r1",
+  "appName": "mqttV2r1App",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
